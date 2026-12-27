@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>社労士 合格ロードマップ &amp; 勉強記録（2028年目標）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-active {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .nav-active-mobile {
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    input[type="range"] {
+      accent-color: #2563eb;
+    }
+    .tab-panel {
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-white border-r border-slate-200 z-30">
+    <div class="p-5 border-b border-slate-100">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-bold text-slate-900 leading-tight truncate">社労士 勉強記録</h1>
+          <p class="text-[11px] text-slate-500">2028年試験 合格目標</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto" aria-label="メインナビゲーション">
+      <button type="button" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>ダッシュボード</span>
+      </button>
+      <button type="button" data-tab="logs" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+        <i data-lucide="pen-line" class="w-4 h-4"></i>
+        <span>記録・履歴</span>
+      </button>
+      <button type="button" data-tab="progress" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>科目・教材進捗</span>
+      </button>
+      <button type="button" data-tab="roadmap" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+        <i data-lucide="map" class="w-4 h-4"></i>
+        <span>ロードマップ</span>
+      </button>
+      <button type="button" data-tab="judge" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+        <i data-lucide="shield-alert" class="w-4 h-4"></i>
+        <span>合格判定</span>
+      </button>
+      <button type="button" data-tab="timer" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+        <i data-lucide="timer" class="w-4 h-4"></i>
+        <span>タイマー・設定</span>
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-slate-100 space-y-3">
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+        <div class="text-[11px] font-medium text-slate-500 mb-1">現在の学習フェーズ</div>
+        <div id="sidebar-phase-badge" class="text-xs font-semibold text-teal-700"></div>
+        <button type="button" id="sidebar-toggle-phase" class="mt-2 w-full text-[11px] font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg py-1.5 transition">
+          フェーズを切り替え
+        </button>
+      </div>
+      <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
+        <span>行政書士合格見込 → 社労士</span>
+        <span class="tabular-nums">v1.0</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-sm font-bold text-slate-900 truncate">社労士 勉強記録</h1>
+        <p id="mobile-phase-text" class="text-[10px] text-teal-700 font-medium truncate"></p>
+      </div>
+    </div>
+    <button type="button" id="mobile-quick-add" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shrink-0">
+      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+      記録する
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 md:ml-64 pb-24 md:pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+
+      <!-- TAB: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-blue-600 uppercase">2028年度 社会保険労務士試験 合格目標</p>
+            <h2 class="text-2xl font-bold text-slate-900 mt-0.5">学習ダッシュボード</h2>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-phase-switch-hero" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+              <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+              <span id="hero-phase-label"></span>
+            </button>
+            <button type="button" id="btn-go-log" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              今日の勉強を記録
+            </button>
+          </div>
+        </div>
+
+        <!-- Countdown Banner -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-slate-900 text-white rounded-2xl p-5 flex items-center justify-between gap-4 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-slate-300 font-medium">
+                <i data-lucide="flag" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>2028年 本試験まで（目安）</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span id="cd-exam-days" class="text-3xl sm:text-4xl font-bold tabular-nums tracking-tight">-</span>
+                <span class="text-sm text-slate-300">日</span>
+              </div>
+              <p id="cd-exam-date" class="text-xs text-slate-400 mt-1"></p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-medium text-slate-200">選択式40点 / 択一式70点</span>
+              <p class="text-[11px] text-slate-400 mt-2">全10科目（労働・社保・一般常識）</p>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-teal-700 to-emerald-800 text-white rounded-2xl p-5 flex items-center justify-between gap-4 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-teal-100 font-medium">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-teal-200"></i>
+                <span id="cd-phase2-title">伊藤塾 通信講座開始まで（目安）</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span id="cd-phase2-days" class="text-3xl sm:text-4xl font-bold tabular-nums tracking-tight">-</span>
+                <span id="cd-phase2-unit" class="text-sm text-teal-100">日</span>
+              </div>
+              <p id="cd-phase2-date" class="text-xs text-teal-100/80 mt-1"></p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-medium text-white">Phase 1 → Phase 2</span>
+              <p class="text-[11px] text-teal-100/90 mt-2">LECトリセツで約半年基礎固め</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-slate-500">累計学習時間</span>
+              <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i>
+            </div>
+            <div id="kpi-total-time" class="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">0時間0分</div>
+            <p id="kpi-total-sessions" class="text-[11px] text-slate-500 mt-1">記録 0件</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-slate-500">今週の学習</span>
+              <i data-lucide="target" class="w-4 h-4 text-indigo-600"></i>
+            </div>
+            <div id="kpi-week-time" class="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">0時間0分</div>
+            <div class="mt-2 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="kpi-week-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="kpi-week-goal" class="text-[11px] text-slate-500 mt-1"></p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-slate-500">連続学習日数</span>
+              <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="kpi-streak" class="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">0</span>
+              <span class="text-xs text-slate-500">日</span>
+            </div>
+            <p id="kpi-streak-note" class="text-[11px] text-slate-500 mt-1">毎日少しずつ継続</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-slate-500">トリセツ平均進捗</span>
+              <i data-lucide="book-open" class="w-4 h-4 text-teal-600"></i>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="kpi-torisetsu-pct" class="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">0</span>
+              <span class="text-xs text-slate-500">%</span>
+            </div>
+            <div class="mt-2 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="kpi-torisetsu-bar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">10科目 テキスト・問題集</p>
+          </div>
+        </div>
+
+        <!-- Judge Summary Strip -->
+        <div id="dashboard-judge-strip" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="dash-judge-badge" class="w-12 h-12 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-lg font-bold shrink-0">--</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-900">論理的合格判定</span>
+                <span id="dash-judge-score" class="text-[11px] font-semibold text-slate-500 tabular-nums">データ不足</span>
+              </div>
+              <p id="dash-judge-reason" class="text-xs text-slate-600 mt-0.5 leading-relaxed">学習記録と模試・過去問スコアをもとに厳密に判定します。</p>
+            </div>
+          </div>
+          <button type="button" id="btn-go-judge" class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition shrink-0">
+            判定詳細・模試入力 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Empty Guidance Banner (only shown when no logs) -->
+        <div id="empty-guidance" class="hidden bg-blue-50 border border-blue-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">2027年からの社労士学習、スタート準備完了です</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                まずは最初の勉強記録を追加するか、サンプルデータを読み込んでグラフや集計の動きを確認できます。
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="btn-load-sample" class="text-xs font-semibold text-blue-700 bg-white hover:bg-blue-100 border border-blue-200 px-3.5 py-2 rounded-xl transition">
+              サンプルデータで試す
+            </button>
+            <button type="button" id="btn-first-log" class="text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 px-3.5 py-2 rounded-xl transition">
+              最初の記録を追加
+            </button>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">直近14日間の学習時間</h3>
+                <p class="text-[11px] text-slate-500">フェーズ別（分）</p>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-slate-600">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-teal-600"></span>トリセツ</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-600"></span>伊藤塾</span>
+              </div>
+            </div>
+            <div class="relative h-64">
+              <canvas id="chart-daily"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+            <div class="mb-4">
+              <h3 class="text-sm font-bold text-slate-900">科目別バランス</h3>
+              <p class="text-[11px] text-slate-500">累計時間の割合</p>
+            </div>
+            <div class="relative h-64">
+              <canvas id="chart-subjects"></canvas>
+              <div id="chart-subjects-empty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-slate-400 text-xs">
+                <i data-lucide="pie-chart" class="w-8 h-8 mb-2 opacity-40"></i>
+                <span>記録を追加すると表示されます</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Logs -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">最近の勉強記録</h3>
+            <button type="button" id="btn-view-all-logs" class="text-xs font-semibold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1">
+              すべて見る <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="recent-logs-container" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- TAB: LOGS -->
+      <section id="tab-logs" class="tab-panel hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">勉強記録・履歴</h2>
+          <p class="text-xs text-slate-500 mt-1">日々の学習時間・教材・理解度を記録して蓄積しましょう。</p>
+        </div>
+
+        <!-- Entry Form -->
+        <form id="log-form" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="log-form-title" class="text-sm font-bold text-slate-900">新規の勉強記録を追加</h3>
+            <button type="button" id="btn-cancel-edit" class="hidden text-xs font-medium text-slate-500 hover:text-slate-800">
+              編集をキャンセル
+            </button>
+          </div>
+          <input type="hidden" id="log-edit-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label for="log-date" class="block text-xs font-medium text-slate-700 mb-1">日付</label>
+              <input type="date" id="log-date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div>
+              <label for="log-phase" class="block text-xs font-medium text-slate-700 mb-1">学習フェーズ</label>
+              <select id="log-phase" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="phase1">Phase 1: 独学・LECトリセツ期</option>
+                <option value="phase2">Phase 2: 伊藤塾 通信講座期</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="log-subject" class="block text-xs font-medium text-slate-700 mb-1">科目</label>
+              <select id="log-subject" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+            </div>
+
+            <div>
+              <label for="log-material" class="block text-xs font-medium text-slate-700 mb-1">教材・区分</label>
+              <select id="log-material" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="トリセツ 基本テキスト">トリセツ 基本テキスト</option>
+                <option value="トリセツ 基本問題集">トリセツ 基本問題集</option>
+                <option value="トリセツ アプリ/一問一答">トリセツ アプリ/一問一答</option>
+                <option value="伊藤塾 講義視聴">伊藤塾 講義視聴</option>
+                <option value="伊藤塾 テキスト復習">伊藤塾 テキスト復習</option>
+                <option value="伊藤塾 問題集・答練">伊藤塾 問題集・答練</option>
+                <option value="過去問・模試">過去問・模試</option>
+                <option value="その他・横断整理">その他・横断整理</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="log-minutes" class="block text-xs font-medium text-slate-700 mb-1">学習時間（分）</label>
+              <div class="flex items-center gap-2">
+                <input type="number" id="log-minutes" min="1" max="1440" value="60" required class="w-24 rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <div class="flex items-center gap-1 flex-wrap">
+                  <button type="button" data-add-min="15" class="quick-min text-xs font-medium px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">+15</button>
+                  <button type="button" data-add-min="30" class="quick-min text-xs font-medium px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">+30</button>
+                  <button type="button" data-add-min="60" class="quick-min text-xs font-medium px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">+60</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="log-pages" class="block text-xs font-medium text-slate-700 mb-1">範囲メモ（ページ・肢数など）</label>
+              <input type="text" id="log-pages" placeholder="例: p.12〜34 / 1周目 30肢" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-slate-700 mb-1">理解度</span>
+              <div id="log-understanding-group" class="flex items-center gap-1.5 py-1">
+                <button type="button" data-rating="1" class="rating-btn p-1 rounded-lg hover:bg-amber-50 transition" aria-label="理解度1"><i data-lucide="star" class="w-5 h-5"></i></button>
+                <button type="button" data-rating="2" class="rating-btn p-1 rounded-lg hover:bg-amber-50 transition" aria-label="理解度2"><i data-lucide="star" class="w-5 h-5"></i></button>
+                <button type="button" data-rating="3" class="rating-btn p-1 rounded-lg hover:bg-amber-50 transition" aria-label="理解度3"><i data-lucide="star" class="w-5 h-5"></i></button>
+                <button type="button" data-rating="4" class="rating-btn p-1 rounded-lg hover:bg-amber-50 transition" aria-label="理解度4"><i data-lucide="star" class="w-5 h-5"></i></button>
+                <button type="button" data-rating="5" class="rating-btn p-1 rounded-lg hover:bg-amber-50 transition" aria-label="理解度5"><i data-lucide="star" class="w-5 h-5"></i></button>
+                <span id="log-rating-text" class="text-xs text-slate-500 ml-1">3 / 5</span>
+              </div>
+              <input type="hidden" id="log-understanding" value="3" />
+            </div>
+          </div>
+
+          <div>
+            <label for="log-memo" class="block text-xs font-medium text-slate-700 mb-1">振り返り・気づきメモ</label>
+            <textarea id="log-memo" rows="2" placeholder="例: 労基法の労働時間と休憩の規定を整理。変形労働時間制の数字を明日もう一度確認。" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="submit" id="log-submit-btn" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span id="log-submit-label">記録を保存する</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Filter & List -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-phase" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs bg-slate-50 text-slate-700">
+                <option value="all">すべてのフェーズ</option>
+                <option value="phase1">Phase 1: LECトリセツ</option>
+                <option value="phase2">Phase 2: 伊藤塾</option>
+              </select>
+              <select id="filter-subject" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs bg-slate-50 text-slate-700">
+                <option value="all">すべての科目</option>
+              </select>
+              <input type="text" id="filter-keyword" placeholder="メモ・教材を検索..." class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 w-44" />
+            </div>
+            <div class="flex items-center justify-between lg:justify-end gap-3">
+              <span id="filter-summary" class="text-xs text-slate-500 tabular-nums">0件 / 合計 0分</span>
+              <button type="button" id="btn-export-csv" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                CSV出力
+              </button>
+            </div>
+          </div>
+          <div id="logs-list-container" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- TAB: PROGRESS -->
+      <section id="tab-progress" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">科目・教材進捗</h2>
+            <p class="text-xs text-slate-500 mt-1">社労士全10科目ごとに、LECトリセツと伊藤塾の周回数・進捗率を管理できます。</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 overflow-x-auto no-scrollbar">
+            <button type="button" data-cat="all" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap">すべて (10)</button>
+            <button type="button" data-cat="labor" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap">労働科目 (5)</button>
+            <button type="button" data-cat="social" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap">社会保険 (3)</button>
+            <button type="button" data-cat="general" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap">一般常識 (2)</button>
+          </div>
+        </div>
+
+        <div id="progress-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB: ROADMAP -->
+      <section id="tab-roadmap" class="tab-panel hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">2027〜2028 合格ロードマップ</h2>
+          <p class="text-xs text-slate-500 mt-1">行政書士の学習経験を活かし、トリセツ独学 → 伊藤塾通信講座へスムーズに接続する計画です。</p>
+        </div>
+
+        <!-- Visual Two-Phase Timeline -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+          <h3 class="text-sm font-bold text-slate-900">全体スケジュール</h3>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-4 rounded-xl bg-teal-50 border border-teal-200 p-4">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-teal-800">
+                <span>Phase 1（約半年）</span>
+                <span>2027/1〜6月</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mt-1">独学・LEC 社労士のトリセツ</p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                3分冊テキスト＆2分冊問題集で全体像と頻出基礎を先取り。伊藤塾の講座開始時に2周目感覚で入れる状態を作る。
+              </p>
+            </div>
+            <div class="md:col-span-5 rounded-xl bg-indigo-50 border border-indigo-200 p-4">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-800">
+                <span>Phase 2（本講座）</span>
+                <span>2027/7〜2028/4月</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mt-1">伊藤塾 通信講座（基礎・応用）</p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                講義視聴→復習→過去問演習のサイクルを確立。特に配点の高い健保・国年・厚年と、選択式対策の一般常識を強化。
+              </p>
+            </div>
+            <div class="md:col-span-3 rounded-xl bg-amber-50 border border-amber-200 p-4">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-amber-800">
+                <span>直前期</span>
+                <span>2028/5〜8月</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 mt-1">答練・模試・白書/改正</p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                法改正・統計白書・横断整理で総仕上げ。8月下旬の本試験で基準点割れを防ぎ合格へ。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Milestone -->
+        <form id="milestone-form" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+          <div class="sm:w-36">
+            <label for="ms-period" class="block text-xs font-medium text-slate-700 mb-1">時期目安</label>
+            <input type="text" id="ms-period" placeholder="例: 2027年3月" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="sm:w-36">
+            <label for="ms-phase" class="block text-xs font-medium text-slate-700 mb-1">フェーズ</label>
+            <select id="ms-phase" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="phase1">Phase 1</option>
+              <option value="phase2">Phase 2</option>
+            </select>
+          </div>
+          <div class="flex-1">
+            <label for="ms-title" class="block text-xs font-medium text-slate-700 mb-1">マイルストーン</label>
+            <input type="text" id="ms-title" placeholder="例: トリセツ労働科目 問題集1周目完了" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <button type="submit" class="inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-xl transition shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i>追加
+          </button>
+        </form>
+
+        <!-- Milestone List -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">マイルストーン・チェックリスト</h3>
+            <span id="milestone-progress-text" class="text-xs font-semibold text-blue-600 tabular-nums"></span>
+          </div>
+          <div id="milestones-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- TAB: JUDGE (Logical Pass Probability Engine) -->
+      <section id="tab-judge" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="text-xs font-semibold tracking-wider text-rose-600 uppercase">STRICT EVALUATION MODEL</p>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">論理的 合格可能性判定</h2>
+          <p class="text-xs text-slate-500 mt-1">慰めや救済頼みを排除し、厚生労働省の合格基準（選択式8科目＋択一式7科目＋総得点2つの「17の関門」）と学習実績から厳密に評価します。</p>
+        </div>
+
+        <!-- Main Verdict Card -->
+        <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div id="judge-rank-box" class="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 flex flex-col items-center justify-center shrink-0">
+                <span class="text-[10px] text-slate-400 font-medium">判定</span>
+                <span id="judge-rank" class="text-2xl font-bold tracking-tight">--</span>
+              </div>
+              <div>
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span id="judge-title" class="text-lg font-bold">判定不可（データ不足）</span>
+                  <span id="judge-score-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 tabular-nums">-- / 100点</span>
+                </div>
+                <p id="judge-subtitle" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="text-left md:text-right shrink-0">
+              <div class="text-[11px] text-slate-400">目標総学習時間</div>
+              <div id="judge-target-hours" class="text-lg font-bold tabular-nums">1,000時間</div>
+              <div id="judge-projected-hours" class="text-[11px] text-slate-300 mt-0.5 tabular-nums">着地予想: 0時間</div>
+            </div>
+          </div>
+
+          <div id="judge-cutoff-alert" class="hidden rounded-xl bg-rose-500/20 border border-rose-400/40 p-3.5 text-xs text-rose-100 leading-relaxed flex items-start gap-2.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-300 shrink-0 mt-0.5"></i>
+            <span id="judge-cutoff-alert-text"></span>
+          </div>
+
+          <!-- Transparent Score Breakdown -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-300">
+                <span>模試・過去問実力</span>
+                <span id="bd-exam-val" class="font-bold text-white tabular-nums">0 / 60</span>
+              </div>
+              <div class="mt-2 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="bd-exam-bar" class="h-full bg-indigo-400 rounded-full transition-all" style="width:0%"></div>
+              </div>
+              <p id="bd-exam-note" class="text-[10px] text-slate-400 mt-1.5">未登録時は0点評価</p>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-300">
+                <span>学習量・着地ペース</span>
+                <span id="bd-pace-val" class="font-bold text-white tabular-nums">0 / 20</span>
+              </div>
+              <div class="mt-2 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="bd-pace-bar" class="h-full bg-teal-400 rounded-full transition-all" style="width:0%"></div>
+              </div>
+              <p id="bd-pace-note" class="text-[10px] text-slate-400 mt-1.5">直近14日ペース基準</p>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-300">
+                <span>10科目バランス</span>
+                <span id="bd-balance-val" class="font-bold text-white tabular-nums">0 / 10</span>
+              </div>
+              <div class="mt-2 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="bd-balance-bar" class="h-full bg-sky-400 rounded-full transition-all" style="width:0%"></div>
+              </div>
+              <p id="bd-balance-note" class="text-[10px] text-slate-400 mt-1.5">足切り予備軍を検出</p>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-300">
+                <span>演習比率・理解度</span>
+                <span id="bd-output-val" class="font-bold text-white tabular-nums">0 / 10</span>
+              </div>
+              <div class="mt-2 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="bd-output-bar" class="h-full bg-amber-400 rounded-full transition-all" style="width:0%"></div>
+              </div>
+              <p id="bd-output-note" class="text-[10px] text-slate-400 mt-1.5">演習比率40%以上推奨</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strict Diagnostic Findings & Pace Simulation -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="scan-search" class="w-4 h-4 text-rose-600"></i>
+              <h3 class="text-sm font-bold text-slate-900">ボトルネック・厳しい指摘</h3>
+            </div>
+            <ul id="judge-findings-list" class="space-y-2.5 text-xs text-slate-700 leading-relaxed"></ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-4 h-4 text-blue-600"></i>
+              <h3 class="text-sm font-bold text-slate-900">必要ペース・着地シミュレーション</h3>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <div class="text-[11px] text-slate-500">直近14日ペース</div>
+                <div id="sim-recent-pace" class="text-base font-bold text-slate-900 mt-0.5 tabular-nums">0時間/週</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <div class="text-[11px] text-slate-500">目標達成に必要</div>
+                <div id="sim-required-pace" class="text-base font-bold text-slate-900 mt-0.5 tabular-nums">-時間/週</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <div class="text-[11px] text-slate-500">本試験時の着地予想</div>
+                <div id="sim-projected" class="text-base font-bold text-slate-900 mt-0.5 tabular-nums">0時間</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <div class="text-[11px] text-slate-500">目標との過不足</div>
+                <div id="sim-gap" class="text-base font-bold text-rose-600 mt-0.5 tabular-nums">-1,000時間</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              ※根拠目安：例年の合格率5〜7％（2026年は9.3％）。各予備校の基準は800〜1,000時間ですが、実合格者アンケートでは1,000時間以上が8割超を占めるため、初期設定は1,000時間（設定タブで変更可）としています。
+            </p>
+          </div>
+        </div>
+
+        <!-- Subject Hours vs Standard Benchmark Chart -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">10科目別 実績 vs 標準必要時間</h3>
+              <p class="text-[11px] text-slate-500">科目別標準目安（計1,000時間配分）に対する現在の到達度</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-slate-600">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600"></span>実績</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200"></span>標準目安</span>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="chart-judge-subjects"></canvas>
+          </div>
+        </div>
+
+        <!-- Mock Exam / Past Paper Recorder -->
+        <form id="exam-form" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-5">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">模試・過去問スコア登録（足切り判定）</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">原則基準（選択28/40・各3点、択一49/70・各4点）および2026年確定基準（選択25・択一47）で自動判定します。</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="ex-date" class="block text-xs font-medium text-slate-700 mb-1">受験日</label>
+              <input type="date" id="ex-date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="ex-type" class="block text-xs font-medium text-slate-700 mb-1">種別</label>
+              <select id="ex-type" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="過去問">過去問（本試験問題）</option>
+                <option value="模試">公開模試・答練</option>
+              </select>
+            </div>
+            <div>
+              <label for="ex-name" class="block text-xs font-medium text-slate-700 mb-1">名称</label>
+              <input type="text" id="ex-name" required placeholder="例: 第58回（2026年）過去問" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold text-slate-800">選択式（各0〜5点 / 原則3点以上）</h4>
+                <span id="ex-sel-total-preview" class="text-xs font-bold text-blue-700 tabular-nums">合計 0 / 40</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="ex-sel-inputs"></div>
+            </div>
+
+            <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold text-slate-800">択一式（各0〜10点 / 原則4点以上）</h4>
+                <span id="ex-tak-total-preview" class="text-xs font-bold text-indigo-700 tabular-nums">合計 0 / 70</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="ex-tak-inputs"></div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              スコアを登録して判定を更新
+            </button>
+          </div>
+        </form>
+
+        <!-- Exam History -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">模試・過去問 判定履歴</h3>
+            <span id="exam-count-text" class="text-xs text-slate-500 tabular-nums">0件</span>
+          </div>
+          <div id="exam-history-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- TAB: TIMER & SETTINGS -->
+      <section id="tab-timer" class="tab-panel hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">集中タイマー・設定</h2>
+          <p class="text-xs text-slate-500 mt-1">勉強時間を計測してそのまま記録へ登録したり、目標やデータのバックアップを管理できます。</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Study Timer -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col items-center text-center space-y-5">
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+              <button type="button" data-mode="stopwatch" class="timer-mode-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">ストップウォッチ</button>
+              <button type="button" data-mode="pomodoro" class="timer-mode-btn px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 transition">ポモドーロ (25分)</button>
+            </div>
+
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+              <div>
+                <label for="timer-subject" class="block text-[11px] font-medium text-slate-500 mb-1">科目</label>
+                <select id="timer-subject" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs bg-slate-50"></select>
+              </div>
+              <div>
+                <label for="timer-material" class="block text-[11px] font-medium text-slate-500 mb-1">教材</label>
+                <select id="timer-material" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs bg-slate-50">
+                  <option value="トリセツ 基本テキスト">トリセツ 基本テキスト</option>
+                  <option value="トリセツ 基本問題集">トリセツ 基本問題集</option>
+                  <option value="伊藤塾 講義視聴">伊藤塾 講義視聴</option>
+                  <option value="伊藤塾 テキスト復習">伊藤塾 テキスト復習</option>
+                  <option value="伊藤塾 問題集・答練">伊藤塾 問題集・答練</option>
+                  <option value="過去問・模試">過去問・模試</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="py-4">
+              <div id="timer-display" class="text-5xl sm:text-6xl font-bold text-slate-900 tabular-nums tracking-tight">00:00:00</div>
+              <p id="timer-status" class="text-xs text-slate-500 mt-2">待機中</p>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 flex-wrap">
+              <button type="button" id="timer-start-pause" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-6 py-2.5 rounded-xl shadow-sm transition">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span id="timer-start-label">スタート</span>
+              </button>
+              <button type="button" id="timer-reset" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2.5 rounded-xl transition">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>リセット
+              </button>
+              <button type="button" id="timer-save-log" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                <i data-lucide="save" class="w-4 h-4"></i>記録に保存
+              </button>
+            </div>
+          </div>
+
+          <!-- Settings & Data Backup -->
+          <div class="space-y-4">
+            <form id="settings-form" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+              <h3 class="text-sm font-bold text-slate-900">目標・スケジュール設定</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="set-exam-date" class="block text-xs font-medium text-slate-700 mb-1">2028年 本試験予定日</label>
+                  <input type="date" id="set-exam-date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label for="set-phase2-date" class="block text-xs font-medium text-slate-700 mb-1">伊藤塾 受講開始予定日</label>
+                  <input type="date" id="set-phase2-date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="set-weekly-goal" class="block text-xs font-medium text-slate-700 mb-1">週間目標学習時間（時間）</label>
+                  <input type="number" id="set-weekly-goal" min="1" max="100" step="0.5" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums" />
+                </div>
+                <div>
+                  <label for="set-total-goal" class="block text-xs font-medium text-slate-700 mb-1">合格目標の総学習時間（時間）</label>
+                  <input type="number" id="set-total-goal" min="500" max="3000" step="50" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums" />
+                </div>
+                <div>
+                  <label for="set-current-phase" class="block text-xs font-medium text-slate-700 mb-1">現在のフェーズ</label>
+                  <select id="set-current-phase" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                    <option value="phase1">Phase 1: LECトリセツ独学期</option>
+                    <option value="phase2">Phase 2: 伊藤塾 通信講座期</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">設定を保存</button>
+              </div>
+            </form>
+
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-slate-900">データ管理・バックアップ</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                記録はお使いのブラウザに自動保存されます。定期的なJSONバックアップをおすすめします。
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" id="btn-export-json" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>JSON保存
+                </button>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>JSON復元
+                  <input type="file" id="input-import-json" accept="application/json" class="hidden" />
+                </label>
+                <button type="button" id="btn-sample-settings" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-3.5 py-2 rounded-xl transition">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>サンプル読込
+                </button>
+                <button type="button" id="btn-reset-all" class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-3.5 py-2 rounded-xl transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>全データ初期化
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 px-2 pb-[env(safe-area-inset-bottom)]">
+    <div class="grid grid-cols-6 h-16">
+      <button type="button" data-tab="dashboard" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] text-slate-500">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>ホーム</span>
+      </button>
+      <button type="button" data-tab="logs" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] text-slate-500">
+        <i data-lucide="pen-line" class="w-4 h-4"></i><span>記録</span>
+      </button>
+      <button type="button" data-tab="progress" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] text-slate-500">
+        <i data-lucide="layers" class="w-4 h-4"></i><span>進捗</span>
+      </button>
+      <button type="button" data-tab="judge" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] text-slate-500">
+        <i data-lucide="shield-alert" class="w-4 h-4"></i><span>判定</span>
+      </button>
+      <button type="button" data-tab="roadmap" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] text-slate-500">
+        <i data-lucide="map" class="w-4 h-4"></i><span>計画</span>
+      </button>
+      <button type="button" data-tab="timer" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] text-slate-500">
+        <i data-lucide="timer" class="w-4 h-4"></i><span>設定</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900">確認</h3>
+      <p id="confirm-message" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" id="confirm-cancel" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">キャンセル</button>
+        <button type="button" id="confirm-ok" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'sharoushi_tracker_2028_v1';
+
+      // 標準1,000時間配分目安（アガルート公開データ基準）
+      const SUBJECT_STD_HOURS = {
+        rouki: 100, anei: 50, rousai: 100, koyou: 110, choushu: 60,
+        rouichi: 70, shaichi: 80, kenpo: 150, kounen: 130, kokunen: 150
+      };
+      const SEL_ITEMS = [
+        { id: 'rouki_anei', label: '労基・安衛' },
+        { id: 'rousai', label: '労災' },
+        { id: 'koyou', label: '雇用' },
+        { id: 'rouichi', label: '労一' },
+        { id: 'shaichi', label: '社一' },
+        { id: 'kenpo', label: '健保' },
+        { id: 'kounen', label: '厚年' },
+        { id: 'kokunen', label: '国年' }
+      ];
+      const TAK_ITEMS = [
+        { id: 'rouki_anei', label: '労基・安衛' },
+        { id: 'rousai_choushu', label: '労災・徴収' },
+        { id: 'koyou_choushu', label: '雇用・徴収' },
+        { id: 'ippan', label: '一般常識' },
+        { id: 'kenpo', label: '健保' },
+        { id: 'kounen', label: '厚年' },
+        { id: 'kokunen', label: '国年' }
+      ];
+
+      const SUBJECTS = [
+        { id: 'rouki', name: '労働基準法', short: '労基', category: 'labor', color: '#0d9488', scoreInfo: '選択3 / 択一7（安衛と合算）' },
+        { id: 'anei', name: '労働安全衛生法', short: '安衛', category: 'labor', color: '#14b8a6', scoreInfo: '選択2 / 択一3（労基と合算）' },
+        { id: 'rousai', name: '労働者災害補償保険法', short: '労災', category: 'labor', color: '#0284c7', scoreInfo: '選択5 / 択一7（徴収と合算）' },
+        { id: 'koyou', name: '雇用保険法', short: '雇用', category: 'labor', color: '#2563eb', scoreInfo: '選択5 / 択一7（徴収と合算）' },
+        { id: 'choushu', name: '労働保険徴収法', short: '徴収', category: 'labor', color: '#3b82f6', scoreInfo: '選択なし / 択一6' },
+        { id: 'kenpo', name: '健康保険法', short: '健保', category: 'social', color: '#4f46e5', scoreInfo: '選択5 / 択一10' },
+        { id: 'kokunen', name: '国民年金法', short: '国年', category: 'social', color: '#7c3aed', scoreInfo: '選択5 / 択一10' },
+        { id: 'kounen', name: '厚生年金保険法', short: '厚年', category: 'social', color: '#9333ea', scoreInfo: '選択5 / 択一10' },
+        { id: 'rouichi', name: '労務管理その他労働一般常識', short: '労一', category: 'general', color: '#d97706', scoreInfo: '選択5 / 択一5' },
+        { id: 'shaichi', name: '社会保険に関する一般常識', short: '社一', category: 'general', color: '#ea580c', scoreInfo: '選択5 / 択一5' }
+      ];
+
+      const DEFAULT_MILESTONES = [
+        { id: 'ms-1', period: '2027年1月', phase: 'phase1', title: 'LEC「社労士 合格のトリセツ」テキスト・問題集の準備と学習習慣化', detail: '平日1〜1.5時間・休日2〜3時間を確保。分冊して持ち歩きやすくする。', done: false },
+        { id: 'ms-2', period: '2027年2月', phase: 'phase1', title: 'トリセツ 労働科目（労基・安衛・労災）1周目', detail: '行政書士で培った条文・判例を読む力を活かし、まずは全体像を把握。', done: false },
+        { id: 'ms-3', period: '2027年3月', phase: 'phase1', title: 'トリセツ 労働科目（雇用・徴収）完了・問題集1周目', detail: '給付日数や手続きの流れをざっくり整理。', done: false },
+        { id: 'ms-4', period: '2027年4月', phase: 'phase1', title: 'トリセツ 社会保険科目（健保・国年）1周目', detail: '年金2法は難所だが深入りせず制度の仕組みを掴む。', done: false },
+        { id: 'ms-5', period: '2027年5月', phase: 'phase1', title: 'トリセツ 厚生年金・一般常識科目 1周目', detail: 'これで10科目すべての全体像を1度通過。', done: false },
+        { id: 'ms-6', period: '2027年6月', phase: 'phase1', title: 'トリセツ基本問題集 弱点分野の2周目・伊藤塾講座申込検討', detail: '2028年向け伊藤塾通信講座の開講スケジュールに合わせて切り替え準備。', done: false },
+        { id: 'ms-7', period: '2027年7〜10月', phase: 'phase2', title: '伊藤塾 通信講座 労働科目 受講＆復習サイクル定着', detail: 'トリセツでの下地があるので、論点の深掘りと過去問演習を重視。', done: false },
+        { id: 'ms-8', period: '2027年11月〜2028年3月', phase: 'phase2', title: '伊藤塾 通信講座 社会保険科目・一般常識 受講完了', detail: '配点の高い健保・国年・厚年で得点源を作る。', done: false },
+        { id: 'ms-9', period: '2028年4〜6月', phase: 'phase2', title: '答練・過去問総演習・法改正・横断整理', detail: '選択式対策と数値要件の正確な記憶を徹底。', done: false },
+        { id: 'ms-10', period: '2028年7〜8月', phase: 'phase2', title: '全国模試・直前総仕上げ・本試験受験', detail: '基準点割れを防ぎ、2028年8月下旬の本試験で合格ライン突破！', done: false }
+      ];
+
+      function createDefaultProgress() {
+        const p = {};
+        SUBJECTS.forEach(s => {
+          p[s.id] = {
+            torisetsuText: { laps: 0, pct: 0 },
+            torisetsuDrill: { laps: 0, pct: 0 },
+            itojukuLecture: { laps: 0, pct: 0 },
+            itojukuDrill: { laps: 0, pct: 0 },
+            note: ''
+          };
+        });
+        return p;
+      }
+
+      function createDefaultState() {
+        return {
+          settings: {
+            examDate: '2028-08-27',
+            phase2StartDate: '2027-07-01',
+            weeklyGoalHours: 10,
+            targetTotalHours: 1000,
+            currentPhase: 'phase1'
+          },
+          logs: [],
+          exams: [],
+          progress: createDefaultProgress(),
+          milestones: DEFAULT_MILESTONES.map(m => ({ ...m }))
+        };
+      }
+
+      let state = loadState();
+      let activeTab = 'dashboard';
+      let activeProgressCat = 'all';
+      let dailyChart = null;
+      let subjectChart = null;
+      let judgeChart = null;
+      let confirmCallback = null;
+
+      // Timer state
+      let timerMode = 'stopwatch';
+      let timerRunning = false;
+      let timerSeconds = 0; // elapsed for stopwatch, remaining for pomodoro
+      let timerElapsedForSave = 0;
+      let timerInterval = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          const mergedProgress = createDefaultProgress();
+          if (parsed.progress) {
+            SUBJECTS.forEach(s => {
+              if (parsed.progress[s.id]) {
+                mergedProgress[s.id] = {
+                  torisetsuText: { ...mergedProgress[s.id].torisetsuText, ...(parsed.progress[s.id].torisetsuText || {}) },
+                  torisetsuDrill: { ...mergedProgress[s.id].torisetsuDrill, ...(parsed.progress[s.id].torisetsuDrill || {}) },
+                  itojukuLecture: { ...mergedProgress[s.id].itojukuLecture, ...(parsed.progress[s.id].itojukuLecture || {}) },
+                  itojukuDrill: { ...mergedProgress[s.id].itojukuDrill, ...(parsed.progress[s.id].itojukuDrill || {}) },
+                  note: parsed.progress[s.id].note || ''
+                };
+              }
+            });
+          }
+          return {
+            settings: { ...def.settings, ...(parsed.settings || {}) },
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            exams: Array.isArray(parsed.exams) ? parsed.exams : [],
+            progress: mergedProgress,
+            milestones: Array.isArray(parsed.milestones) && parsed.milestones.length ? parsed.milestones : def.milestones
+          };
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('保存に失敗しました（ストレージ制限）', 'error');
+        }
+      }
+
+      // Utilities
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function formatMinutes(totalMin) {
+        const m = Math.max(0, Math.round(Number(totalMin) || 0));
+        const h = Math.floor(m / 60);
+        const rem = m % 60;
+        if (h === 0) return `${rem}分`;
+        return `${h}時間${rem}分`;
+      }
+
+      function formatDateJP(iso) {
+        if (!iso) return '-';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[0]}年${Number(parts[1])}月${Number(parts[2])}日`;
+      }
+
+      function diffDaysFromToday(isoDate) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const parts = (isoDate || '').split('-').map(Number);
+        if (parts.length !== 3) return 0;
+        const target = new Date(parts[0], parts[1] - 1, parts[2]);
+        return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      }
+
+      function getSubjectById(id) {
+        return SUBJECTS.find(s => s.id === id) || SUBJECTS[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function uid(prefix) {
+        return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600';
+        el.className = `${bg} text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg pointer-events-auto transition-all duration-300`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(6px)';
+          setTimeout(() => el.remove(), 300);
+        }, 2600);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onConfirm;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      function computeStreak() {
+        if (!state.logs.length) return 0;
+        const dates = new Set(state.logs.map(l => l.date));
+        let streak = 0;
+        const d = new Date();
+        // Start from today; if no log today, allow starting from yesterday
+        const todayStr = toISO(d);
+        if (!dates.has(todayStr)) {
+          d.setDate(d.getDate() - 1);
+          if (!dates.has(toISO(d))) return 0;
+        }
+        while (dates.has(toISO(d))) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function toISO(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function computeWeekMinutes() {
+        const now = new Date();
+        const dayOfWeek = now.getDay(); // 0=Sun
+        const diffToMon = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+        const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
+        const monISO = toISO(mon);
+        const todayStr = toISO(now);
+        return state.logs
+          .filter(l => l.date >= monISO && l.date <= todayStr)
+          .reduce((sum, l) => sum + (Number(l.minutes) || 0), 0);
+      }
+
+      function getPhaseLabel(phase) {
+        return phase === 'phase2' ? 'Phase 2: 伊藤塾 通信講座' : 'Phase 1: LEC トリセツ独学';
+      }
+
+      // Navigation
+      function switchTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const target = document.getElementById(`tab-${tabName}`);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.toggle('nav-active', b.dataset.tab === tabName);
+        });
+        document.querySelectorAll('.nav-btn-mobile').forEach(b => {
+          b.classList.toggle('nav-active-mobile', b.dataset.tab === tabName);
+        });
+
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Populate select dropdowns
+      function initSelects() {
+        const logSub = document.getElementById('log-subject');
+        const filterSub = document.getElementById('filter-subject');
+        const timerSub = document.getElementById('timer-subject');
+        const opts = SUBJECTS.map(s => `<option value="${s.id}">${s.name}（${s.short}）</option>`).join('');
+        logSub.innerHTML = opts;
+        timerSub.innerHTML = opts;
+        filterSub.innerHTML = `<option value="all">すべての科目</option>` + opts;
+        document.getElementById('log-date').value = todayISO();
+        document.getElementById('ex-date').value = todayISO();
+        initExamInputs();
+      }
+
+      // Render Rating Stars
+      function updateRatingUI(val) {
+        const r = Math.min(5, Math.max(1, Number(val) || 3));
+        document.getElementById('log-understanding').value = r;
+        document.getElementById('log-rating-text').textContent = `${r} / 5`;
+        document.querySelectorAll('.rating-btn').forEach(btn => {
+          const bVal = Number(btn.dataset.rating);
+          const svg = btn.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('class', bVal <= r ? 'w-5 h-5 text-amber-400 fill-amber-400' : 'w-5 h-5 text-slate-300');
+          }
+        });
+      }
+
+      // Phase Header Rendering
+      function renderPhaseBadges() {
+        const isP2 = state.settings.currentPhase === 'phase2';
+        const label = getPhaseLabel(state.settings.currentPhase);
+        const sideBadge = document.getElementById('sidebar-phase-badge');
+        sideBadge.textContent = label;
+        sideBadge.className = `text-xs font-semibold ${isP2 ? 'text-indigo-700' : 'text-teal-700'}`;
+
+        const mobText = document.getElementById('mobile-phase-text');
+        mobText.textContent = label;
+        mobText.className = `text-[10px] font-medium truncate ${isP2 ? 'text-indigo-700' : 'text-teal-700'}`;
+
+        document.getElementById('hero-phase-label').textContent = label;
+      }
+
+      // Dashboard Render
+      function renderDashboard() {
+        const examDays = diffDaysFromToday(state.settings.examDate);
+        document.getElementById('cd-exam-days').textContent = examDays >= 0 ? examDays.toLocaleString() : '0';
+        document.getElementById('cd-exam-date').textContent = `目標試験日: ${formatDateJP(state.settings.examDate)}`;
+
+        const p2Days = diffDaysFromToday(state.settings.phase2StartDate);
+        if (p2Days > 0) {
+          document.getElementById('cd-phase2-title').textContent = '伊藤塾 通信講座開始まで（目安）';
+          document.getElementById('cd-phase2-days').textContent = p2Days.toLocaleString();
+          document.getElementById('cd-phase2-unit').textContent = '日';
+          document.getElementById('cd-phase2-date').textContent = `開始予定日: ${formatDateJP(state.settings.phase2StartDate)}`;
+        } else {
+          document.getElementById('cd-phase2-title').textContent = '伊藤塾 通信講座 受講中';
+          document.getElementById('cd-phase2-days').textContent = Math.abs(p2Days).toLocaleString();
+          document.getElementById('cd-phase2-unit').textContent = '日目';
+          document.getElementById('cd-phase2-date').textContent = `開始日: ${formatDateJP(state.settings.phase2StartDate)}`;
+        }
+
+        const totalMin = state.logs.reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+        document.getElementById('kpi-total-time').textContent = formatMinutes(totalMin);
+        document.getElementById('kpi-total-sessions').textContent = `記録 ${state.logs.length}件`;
+
+        const weekMin = computeWeekMinutes();
+        const goalMin = (Number(state.settings.weeklyGoalHours) || 10) * 60;
+        const weekPct = Math.min(100, Math.round((weekMin / Math.max(1, goalMin)) * 100));
+        document.getElementById('kpi-week-time').textContent = formatMinutes(weekMin);
+        document.getElementById('kpi-week-bar').style.width = `${weekPct}%`;
+        document.getElementById('kpi-week-goal').textContent = `週間目標 ${state.settings.weeklyGoalHours}時間（${weekPct}%達成）`;
+
+        const streak = computeStreak();
+        document.getElementById('kpi-streak').textContent = streak;
+        document.getElementById('kpi-streak-note').textContent = streak > 0 ? '素晴らしい継続ペースです！' : '今日の記録からスタート';
+
+        // Torisetsu average progress across 10 subjects (text + drill)
+        let pctSum = 0;
+        SUBJECTS.forEach(s => {
+          const p = state.progress[s.id];
+          pctSum += (Number(p.torisetsuText.pct) || 0) + (Number(p.torisetsuDrill.pct) || 0);
+        });
+        const avgPct = Math.round(pctSum / (SUBJECTS.length * 2));
+        document.getElementById('kpi-torisetsu-pct').textContent = avgPct;
+        document.getElementById('kpi-torisetsu-bar').style.width = `${avgPct}%`;
+
+        // Empty guidance
+        document.getElementById('empty-guidance').classList.toggle('hidden', state.logs.length > 0);
+
+        // Recent logs
+        const recentBox = document.getElementById('recent-logs-container');
+        const sorted = [...state.logs].sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt)).slice(0, 5);
+        if (!sorted.length) {
+          recentBox.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">まだ勉強記録がありません。「今日の勉強を記録」から追加しましょう。</div>`;
+        } else {
+          recentBox.innerHTML = sorted.map(l => renderLogRowHTML(l, true)).join('');
+        }
+
+        if (activeTab === 'dashboard') {
+          renderCharts();
+        }
+      }
+
+      function renderCharts() {
+        const dailyCanvas = document.getElementById('chart-daily');
+        const subCanvas = document.getElementById('chart-subjects');
+        if (!dailyCanvas || !subCanvas || typeof Chart === 'undefined') return;
+
+        // Last 14 days
+        const labels = [];
+        const p1Data = [];
+        const p2Data = [];
+        const today = new Date();
+        for (let i = 13; i >= 0; i--) {
+          const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+          const iso = toISO(d);
+          labels.push(`${d.getMonth() + 1}/${d.getDate()}`);
+          let p1 = 0, p2 = 0;
+          state.logs.forEach(l => {
+            if (l.date === iso) {
+              if (l.phase === 'phase2') p2 += Number(l.minutes) || 0;
+              else p1 += Number(l.minutes) || 0;
+            }
+          });
+          p1Data.push(p1);
+          p2Data.push(p2);
+        }
+
+        if (dailyChart) dailyChart.destroy();
+        dailyChart = new Chart(dailyCanvas, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Phase 1: トリセツ', data: p1Data, backgroundColor: '#0d9488', borderRadius: 4 },
+              { label: 'Phase 2: 伊藤塾', data: p2Data, backgroundColor: '#4f46e5', borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+              y: { stacked: true, beginAtZero: true, suggestedMax: 60, ticks: { font: { size: 11 }, precision: 0, callback: v => v + '分' } }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${ctx.raw}分`
+                }
+              }
+            }
+          }
+        });
+
+        // Subject breakdown
+        const subTotals = {};
+        state.logs.forEach(l => {
+          subTotals[l.subjectId] = (subTotals[l.subjectId] || 0) + (Number(l.minutes) || 0);
+        });
+        const entries = SUBJECTS.map(s => ({ ...s, min: subTotals[s.id] || 0 })).filter(e => e.min > 0);
+        const emptyEl = document.getElementById('chart-subjects-empty');
+        if (subjectChart) subjectChart.destroy();
+
+        if (!entries.length) {
+          emptyEl.classList.remove('hidden');
+          subCanvas.style.opacity = '0';
+        } else {
+          emptyEl.classList.add('hidden');
+          subCanvas.style.opacity = '1';
+          subjectChart = new Chart(subCanvas, {
+            type: 'doughnut',
+            data: {
+              labels: entries.map(e => e.short),
+              datasets: [{
+                data: entries.map(e => e.min),
+                backgroundColor: entries.map(e => e.color),
+                borderWidth: 2,
+                borderColor: '#ffffff'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '62%',
+              plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 }, padding: 10 } },
+                tooltip: {
+                  callbacks: {
+                    label: ctx => `${ctx.label}: ${formatMinutes(ctx.raw)}`
+                  }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      // Logs Rendering
+      function renderLogRowHTML(l, compact = false) {
+        const sub = getSubjectById(l.subjectId);
+        const isP2 = l.phase === 'phase2';
+        const stars = '★'.repeat(Number(l.understanding) || 3) + '☆'.repeat(5 - (Number(l.understanding) || 3));
+        return `
+          <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-bold shrink-0" style="background-color:${sub.color}">
+                ${escapeHtml(sub.short)}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-semibold text-slate-900">${escapeHtml(sub.name)}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${isP2 ? 'bg-indigo-50 text-indigo-700' : 'bg-teal-50 text-teal-700'}">
+                    ${isP2 ? '伊藤塾' : 'トリセツ'}
+                  </span>
+                  <span class="text-[11px] text-slate-500">${escapeHtml(l.material)}</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-[11px] text-slate-500 mt-1 flex-wrap">
+                  <span class="tabular-nums">${escapeHtml(l.date)}</span>
+                  <span class="text-amber-500 tracking-tighter">${stars}</span>
+                  ${l.pagesOrQuestions ? `<span class="text-slate-600">${escapeHtml(l.pagesOrQuestions)}</span>` : ''}
+                </div>
+                ${!compact && l.memo ? `<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(l.memo)}</p>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+              <span class="text-sm font-bold text-slate-900 tabular-nums">${formatMinutes(l.minutes)}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-action="edit-log" data-id="${escapeHtml(l.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition" title="編集">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-action="delete-log" data-id="${escapeHtml(l.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="削除">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLogsList() {
+        const fPhase = document.getElementById('filter-phase').value;
+        const fSub = document.getElementById('filter-subject').value;
+        const fKey = document.getElementById('filter-keyword').value.trim().toLowerCase();
+
+        const filtered = state.logs
+          .filter(l => fPhase === 'all' || l.phase === fPhase)
+          .filter(l => fSub === 'all' || l.subjectId === fSub)
+          .filter(l => {
+            if (!fKey) return true;
+            const hay = `${l.material} ${l.pagesOrQuestions} ${l.memo} ${getSubjectById(l.subjectId).name}`.toLowerCase();
+            return hay.includes(fKey);
+          })
+          .sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
+
+        const totalMin = filtered.reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+        document.getElementById('filter-summary').textContent = `${filtered.length}件 / 合計 ${formatMinutes(totalMin)}`;
+
+        const box = document.getElementById('logs-list-container');
+        if (!filtered.length) {
+          box.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">条件に一致する記録はありません。</div>`;
+        } else {
+          box.innerHTML = filtered.map(l => renderLogRowHTML(l, false)).join('');
+        }
+      }
+
+      // Progress Render
+      function renderProgress() {
+        const grid = document.getElementById('progress-grid');
+        const list = SUBJECTS.filter(s => activeProgressCat === 'all' || s.category === activeProgressCat);
+        const catLabel = { labor: '労働科目', social: '社会保険', general: '一般常識' };
+
+        const timeMap = {};
+        state.logs.forEach(l => {
+          timeMap[l.subjectId] = (timeMap[l.subjectId] || 0) + (Number(l.minutes) || 0);
+        });
+
+        grid.innerHTML = list.map(s => {
+          const p = state.progress[s.id];
+          const min = timeMap[s.id] || 0;
+          const items = [
+            { key: 'torisetsuText', label: 'トリセツ 基本テキスト', accent: 'bg-teal-600' },
+            { key: 'torisetsuDrill', label: 'トリセツ 基本問題集', accent: 'bg-teal-500' },
+            { key: 'itojukuLecture', label: '伊藤塾 講義・テキスト', accent: 'bg-indigo-600' },
+            { key: 'itojukuDrill', label: '伊藤塾 問題集・答練', accent: 'bg-indigo-500' }
+          ];
+          return `
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-bold shrink-0" style="background-color:${s.color}">
+                    ${escapeHtml(s.short)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(s.name)}</h3>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${catLabel[s.category]}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(s.scoreInfo)}</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg tabular-nums shrink-0">${formatMinutes(min)}</span>
+              </div>
+
+              <div class="space-y-3">
+                ${items.map(it => {
+                  const data = p[it.key];
+                  return `
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-700">${it.label}</span>
+                        <div class="flex items-center gap-2">
+                          <div class="inline-flex items-center border border-slate-200 rounded-lg overflow-hidden">
+                            <button type="button" data-action="lap-dec" data-sub="${s.id}" data-key="${it.key}" class="px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100">−</button>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold text-slate-800 bg-slate-50 tabular-nums">${data.laps}周</span>
+                            <button type="button" data-action="lap-inc" data-sub="${s.id}" data-key="${it.key}" class="px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100">＋</button>
+                          </div>
+                          <span class="w-9 text-right text-xs font-bold text-slate-900 tabular-nums" id="pct-label-${s.id}-${it.key}">${data.pct}%</span>
+                        </div>
+                      </div>
+                      <input type="range" min="0" max="100" step="5" value="${data.pct}" data-action="pct-range" data-sub="${s.id}" data-key="${it.key}" class="w-full h-1.5 rounded-lg cursor-pointer" />
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div>
+                <input type="text" data-action="sub-note" data-sub="${s.id}" value="${escapeHtml(p.note)}" placeholder="弱点・要暗記メモ（自動保存）" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Roadmap Render
+      function renderRoadmap() {
+        const list = document.getElementById('milestones-list');
+        const doneCount = state.milestones.filter(m => m.done).length;
+        document.getElementById('milestone-progress-text').textContent = `${doneCount} / ${state.milestones.length} 完了`;
+
+        if (!state.milestones.length) {
+          list.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">マイルストーンがありません。上のフォームから追加できます。</div>`;
+          return;
+        }
+
+        list.innerHTML = state.milestones.map(m => {
+          const isP2 = m.phase === 'phase2';
+          return `
+            <div class="p-4 sm:px-5 flex items-start justify-between gap-3 hover:bg-slate-50/70 transition">
+              <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" data-action="toggle-ms" data-id="${escapeHtml(m.id)}" ${m.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[11px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">${escapeHtml(m.period)}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${isP2 ? 'bg-indigo-50 text-indigo-700' : 'bg-teal-50 text-teal-700'}">${isP2 ? 'Phase 2: 伊藤塾' : 'Phase 1: トリセツ'}</span>
+                  </div>
+                  <p class="text-sm font-semibold mt-1 ${m.done ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(m.title)}</p>
+                  ${m.detail ? `<p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(m.detail)}</p>` : ''}
+                </div>
+              </label>
+              <button type="button" data-action="delete-ms" data-id="${escapeHtml(m.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="削除">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Settings Render
+      function renderSettings() {
+        document.getElementById('set-exam-date').value = state.settings.examDate;
+        document.getElementById('set-phase2-date').value = state.settings.phase2StartDate;
+        document.getElementById('set-weekly-goal').value = state.settings.weeklyGoalHours;
+        document.getElementById('set-total-goal').value = state.settings.targetTotalHours || 1000;
+        document.getElementById('set-current-phase').value = state.settings.currentPhase;
+      }
+
+
+      // Exam inputs init
+      function initExamInputs() {
+        const selBox = document.getElementById('ex-sel-inputs');
+        const takBox = document.getElementById('ex-tak-inputs');
+        if (!selBox || !takBox) return;
+        selBox.innerHTML = SEL_ITEMS.map(it => `
+          <div>
+            <label for="ex-sel-${it.id}" class="block text-[10px] font-medium text-slate-600 mb-0.5">${it.label}</label>
+            <input type="number" id="ex-sel-${it.id}" data-ex-group="sel" min="0" max="5" value="3" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs tabular-nums text-center" />
+          </div>
+        `).join('');
+        takBox.innerHTML = TAK_ITEMS.map(it => `
+          <div>
+            <label for="ex-tak-${it.id}" class="block text-[10px] font-medium text-slate-600 mb-0.5">${it.label}</label>
+            <input type="number" id="ex-tak-${it.id}" data-ex-group="tak" min="0" max="10" value="6" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs tabular-nums text-center" />
+          </div>
+        `).join('');
+        updateExamPreviewTotals();
+      }
+
+      function updateExamPreviewTotals() {
+        const selTotal = SEL_ITEMS.reduce((s, it) => s + (Number(document.getElementById(`ex-sel-${it.id}`)?.value) || 0), 0);
+        const takTotal = TAK_ITEMS.reduce((s, it) => s + (Number(document.getElementById(`ex-tak-${it.id}`)?.value) || 0), 0);
+        const sEl = document.getElementById('ex-sel-total-preview');
+        const tEl = document.getElementById('ex-tak-total-preview');
+        if (sEl) sEl.textContent = `合計 ${selTotal} / 40`;
+        if (tEl) tEl.textContent = `合計 ${takTotal} / 70`;
+      }
+
+      function evaluateExamRecord(ex) {
+        const selCutoffs = [];
+        const takCutoffs = [];
+        let selTotal = 0;
+        let takTotal = 0;
+        let selNear = 0;
+        SEL_ITEMS.forEach(it => {
+          const v = Number(ex.sel?.[it.id]) || 0;
+          selTotal += v;
+          if (v < 3) selCutoffs.push(`${it.label}(${v}点)`);
+          else if (v === 3) selNear++;
+        });
+        TAK_ITEMS.forEach(it => {
+          const v = Number(ex.tak?.[it.id]) || 0;
+          takTotal += v;
+          if (v < 4) takCutoffs.push(`${it.label}(${v}点)`);
+        });
+        const hasCutoff = selCutoffs.length > 0 || takCutoffs.length > 0;
+        const passPrinciple = !hasCutoff && selTotal >= 28 && takTotal >= 49;
+        const pass2026 = !hasCutoff && selTotal >= 25 && takTotal >= 47;
+        const pass2025Range = selTotal >= 22 && takTotal >= 42;
+
+        let verdict = '不合格圏';
+        let tone = 'rose';
+        if (passPrinciple && selNear <= 2) { verdict = '安全圏（原則基準超え）'; tone = 'emerald'; }
+        else if (passPrinciple) { verdict = '合格圏（原則基準クリア）'; tone = 'emerald'; }
+        else if (pass2026) { verdict = 'ボーダー上（直近基準クリア）'; tone = 'amber'; }
+        else if (hasCutoff && pass2025Range) { verdict = '足切り不合格（救済待ち）'; tone = 'rose'; }
+        else { verdict = '不合格圏'; tone = 'rose'; }
+
+        // Exam component score (0..60)
+        const selScore = Math.min(25, (selTotal / 28) * 25);
+        const takScore = Math.min(35, (takTotal / 49) * 35);
+        let rawPts = selScore + takScore;
+        if (hasCutoff) {
+          rawPts = Math.min(rawPts, 28) - Math.max(0, (selCutoffs.length + takCutoffs.length - 1) * 6);
+        }
+        return {
+          selTotal, takTotal, selCutoffs, takCutoffs, hasCutoff,
+          passPrinciple, pass2026, verdict, tone,
+          pts60: Math.max(0, Math.round(rawPts))
+        };
+      }
+
+      function computeLogicalAssessment() {
+        const targetHours = Math.max(500, Number(state.settings.targetTotalHours) || 1000);
+        const totalMin = state.logs.reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+        const totalHours = totalMin / 60;
+        const remainingDays = Math.max(1, diffDaysFromToday(state.settings.examDate));
+
+        const dNow = new Date();
+        const cut14 = new Date(dNow.getFullYear(), dNow.getMonth(), dNow.getDate() - 13);
+        const cut14ISO = toISO(cut14);
+        const recent14Min = state.logs.filter(l => l.date >= cut14ISO).reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+        const recentDailyHours = (recent14Min / 60) / 14;
+        const recentWeeklyHours = recentDailyHours * 7;
+
+        const projectedHours = totalHours + (recentDailyHours * remainingDays);
+        const gapHours = projectedHours - targetHours;
+        const requiredWeeklyHours = Math.max(0, ((targetHours - totalHours) / remainingDays) * 7);
+
+        const paceRatio = projectedHours / targetHours;
+        const pacePts = state.logs.length === 0 ? 0 : Math.min(20, Math.round(paceRatio * 20));
+
+        const subHours = {};
+        SUBJECTS.forEach(s => subHours[s.id] = 0);
+        state.logs.forEach(l => {
+          if (subHours[l.subjectId] !== undefined) subHours[l.subjectId] += (Number(l.minutes) || 0) / 60;
+        });
+        const scale = targetHours / 1000;
+        const ratios = SUBJECTS.map(s => ({
+          sub: s,
+          actual: subHours[s.id],
+          std: SUBJECT_STD_HOURS[s.id] * scale,
+          ratio: Math.min(1, subHours[s.id] / (SUBJECT_STD_HOURS[s.id] * scale))
+        }));
+        const avgCov = ratios.reduce((s, r) => s + r.ratio, 0) / ratios.length;
+        const minCov = Math.min(...ratios.map(r => r.ratio));
+        const balancePts = state.logs.length === 0 ? 0 : Math.round(((avgCov * 0.6) + (minCov * 0.4)) * 10);
+
+        const sortedWeak = [...ratios].sort((a, b) => a.ratio - b.ratio);
+        const weakest = sortedWeak[0];
+
+        const outputMaterials = ['トリセツ 基本問題集', 'トリセツ アプリ/一問一答', '伊藤塾 問題集・答練', '過去問・模試'];
+        const outputMin = state.logs.filter(l => outputMaterials.includes(l.material)).reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+        const outputRatio = totalMin > 0 ? outputMin / totalMin : 0;
+        const avgUnder = state.logs.length ? state.logs.reduce((s, l) => s + (Number(l.understanding) || 3), 0) / state.logs.length : 0;
+        const outputFactor = Math.min(1, outputRatio / 0.45);
+        const underFactor = avgUnder / 5;
+        const outputPts = state.logs.length === 0 ? 0 : Math.round((outputFactor * 6) + (underFactor * 4));
+
+        const sortedExams = [...state.exams].sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
+        const latestExam = sortedExams[0] || null;
+        const latestEval = latestExam ? evaluateExamRecord(latestExam) : null;
+        const examPts = latestEval ? latestEval.pts60 : 0;
+
+        let totalScore = examPts + pacePts + balancePts + outputPts;
+        let cappedMsg = '';
+
+        if (!latestEval) {
+          totalScore = Math.min(totalScore, 40);
+        } else if (latestEval.hasCutoff) {
+          totalScore = Math.min(totalScore, 39);
+          const parts = [];
+          if (latestEval.selCutoffs.length) parts.push(`選択式: ${latestEval.selCutoffs.join('・')}`);
+          if (latestEval.takCutoffs.length) parts.push(`択一式: ${latestEval.takCutoffs.join('・')}`);
+          cappedMsg = `最新模試/過去問で基準点割れが発生しています（${parts.join(' / ')}）。社労士試験は1科目でも割ると総得点に関わらず不合格となるため、判定スコアの上限を39点に強制制限しています。`;
+        }
+
+        let rank = '--', title = '判定不可（データ不足）', subtitle = '学習記録または模試・過去問スコアを入力すると、論理的な判定を開始します。', rankClass = 'bg-slate-800 border-slate-700 text-slate-300', dashBadgeClass = 'bg-slate-100 text-slate-500';
+        const hasAnyData = state.logs.length > 0 || !!latestEval;
+        if (hasAnyData) {
+          if (latestEval && latestEval.passPrinciple && totalScore >= 82 && projectedHours >= targetHours * 0.95) {
+            rank = 'S'; title = '安全圏（合格可能性 高）'; subtitle = '原則基準（選択28/3・択一49/4）と学習量の両面で合格水準を満たしています。維持と直前改正対策に集中してください。';
+            rankClass = 'bg-emerald-500/20 border-emerald-400 text-emerald-300'; dashBadgeClass = 'bg-emerald-100 text-emerald-700';
+          } else if (latestEval && (latestEval.passPrinciple || latestEval.pass2026) && !latestEval.hasCutoff && totalScore >= 68) {
+            rank = 'A'; title = '合格圏（要・底上げ維持）'; subtitle = '現時点で基準点割れはありませんが、本試験の難易度変動に耐えるには原則基準（選択28・択一49）超えの安定化が必要です。';
+            rankClass = 'bg-teal-500/20 border-teal-400 text-teal-300'; dashBadgeClass = 'bg-teal-100 text-teal-700';
+          } else if (totalScore >= 52 && (!latestEval || !latestEval.hasCutoff)) {
+            rank = 'B'; title = 'ボーダー圏（不安定）'; subtitle = '合格にはあと一段の得点力または演習量の積み上げが必要です。';
+            rankClass = 'bg-amber-500/20 border-amber-400 text-amber-300'; dashBadgeClass = 'bg-amber-100 text-amber-700';
+          } else if (totalScore >= 30) {
+            rank = 'C'; title = !latestEval ? '暫定C（実力未検証・準備期）' : '要注意（不合格リスク大）';
+            subtitle = !latestEval ? '学習は進み始めていますが、模試・過去問の実測スコアがないため合格可能性は判定不能です。' : '現状のまま本試験を迎えると、基準点割れまたは総得点不足で不合格になる可能性が高い状態です。';
+            rankClass = 'bg-orange-500/20 border-orange-400 text-orange-300'; dashBadgeClass = 'bg-orange-100 text-orange-700';
+          } else {
+            rank = 'D'; title = '危険圏（計画の抜本見直しが必要）';
+            subtitle = '学習量・実力スコアのいずれか、または両方が大きく不足しています。優先順位と確保時間の再設計が必要です。';
+            rankClass = 'bg-rose-500/20 border-rose-400 text-rose-300'; dashBadgeClass = 'bg-rose-100 text-rose-700';
+          }
+        }
+
+        const findings = [];
+        if (latestEval) {
+          if (latestEval.hasCutoff) {
+            findings.push({ type: 'critical', text: `【最優先】最新結果で基準点割れ（${[...latestEval.selCutoffs, ...latestEval.takCutoffs].join(' / ')}）。救済措置は予測不能であり、当てにする戦略は成立しません。` });
+          }
+          if (latestEval.selTotal < 28) {
+            findings.push({ type: 'warn', text: `選択式総得点が ${latestEval.selTotal}点（原則基準28点まであと${28 - latestEval.selTotal}点）。語句の正確な暗記と判例・白書対策が不足しています。` });
+          }
+          if (latestEval.takTotal < 49) {
+            findings.push({ type: 'warn', text: `択一式総得点が ${latestEval.takTotal}点（原則基準49点まであと${49 - latestEval.takTotal}点）。過去問の肢別正誤根拠を固めてください。` });
+          }
+        } else {
+          findings.push({ type: 'info', text: '模試・過去問スコアが未登録です。どれだけ勉強時間を記録しても、実測点数がない限りスコア上限は40点に制限されます。' });
+        }
+
+        if (state.logs.length > 0) {
+          if (gapHours < 0) {
+            findings.push({ type: 'warn', text: `直近14日ペース（週${recentWeeklyHours.toFixed(1)}時間）では、本試験時の着地予想は ${Math.round(projectedHours)}時間となり、目標${targetHours}時間に対して ${Math.abs(Math.round(gapHours))}時間不足します。週${requiredWeeklyHours.toFixed(1)}時間への引き上げが必要です。` });
+          } else {
+            findings.push({ type: 'ok', text: `現在のペース（週${recentWeeklyHours.toFixed(1)}時間）を維持できれば、本試験時の着地予想は ${Math.round(projectedHours)}時間で目標${targetHours}時間に到達見込みです。` });
+          }
+          if (outputRatio < 0.35) {
+            findings.push({ type: 'warn', text: `演習（問題集・過去問）の比率が ${Math.round(outputRatio * 100)}% と低く、インプット偏重です。記憶の定着には演習比率40%以上を目安に増やしてください。` });
+          }
+          if (weakest && weakest.ratio < 0.3 && totalHours >= 10) {
+            findings.push({ type: 'warn', text: `【手薄科目】${weakest.sub.name} の実績が ${weakest.actual.toFixed(1)}時間（標準目安${Math.round(weakest.std)}時間）と最も遅れています。偏った学習は足切りの原因になります。` });
+          }
+        } else {
+          findings.push({ type: 'info', text: `目標${targetHours}時間に到達するには、残り${remainingDays}日で平均 週${requiredWeeklyHours.toFixed(1)}時間（1日あたり約${(targetHours / remainingDays).toFixed(1)}時間）の確保が必要です。` });
+        }
+
+        return {
+          hasAnyData, totalScore, rank, title, subtitle, rankClass, dashBadgeClass,
+          cappedMsg, targetHours, totalHours, projectedHours, gapHours,
+          recentWeeklyHours, requiredWeeklyHours,
+          examPts, pacePts, balancePts, outputPts, outputRatio, avgUnder,
+          ratios, latestEval, latestExam, findings, remainingDays
+        };
+      }
+
+      function renderJudge() {
+        const res = computeLogicalAssessment();
+
+        const dBadge = document.getElementById('dash-judge-badge');
+        if (dBadge) {
+          dBadge.textContent = res.rank;
+          dBadge.className = `w-12 h-12 rounded-xl flex items-center justify-center text-lg font-bold shrink-0 ${res.dashBadgeClass}`;
+          document.getElementById('dash-judge-score').textContent = res.hasAnyData ? `${res.totalScore} / 100点` : 'データ不足';
+          document.getElementById('dash-judge-reason').textContent = res.cappedMsg || res.subtitle;
+        }
+
+        const rBox = document.getElementById('judge-rank-box');
+        if (!rBox) return;
+        rBox.className = `w-16 h-16 rounded-2xl border flex flex-col items-center justify-center shrink-0 ${res.rankClass}`;
+        document.getElementById('judge-rank').textContent = res.rank;
+        document.getElementById('judge-title').textContent = res.title;
+        document.getElementById('judge-score-badge').textContent = res.hasAnyData ? `${res.totalScore} / 100点` : '-- / 100点';
+        document.getElementById('judge-subtitle').textContent = res.subtitle;
+        document.getElementById('judge-target-hours').textContent = `${res.targetHours.toLocaleString()}時間`;
+        document.getElementById('judge-projected-hours').textContent = `着地予想: ${Math.round(res.projectedHours).toLocaleString()}時間`;
+
+        const alertEl = document.getElementById('judge-cutoff-alert');
+        if (res.cappedMsg) {
+          alertEl.classList.remove('hidden');
+          document.getElementById('judge-cutoff-alert-text').textContent = res.cappedMsg;
+        } else {
+          alertEl.classList.add('hidden');
+        }
+
+        document.getElementById('bd-exam-val').textContent = `${res.examPts} / 60`;
+        document.getElementById('bd-exam-bar').style.width = `${Math.round((res.examPts / 60) * 100)}%`;
+        document.getElementById('bd-exam-note').textContent = res.latestEval ? `最新: 選択${res.latestEval.selTotal} / 択一${res.latestEval.takTotal}` : '未登録時は0点評価';
+
+        document.getElementById('bd-pace-val').textContent = `${res.pacePts} / 20`;
+        document.getElementById('bd-pace-bar').style.width = `${Math.round((res.pacePts / 20) * 100)}%`;
+        document.getElementById('bd-pace-note').textContent = `直近14日: 週${res.recentWeeklyHours.toFixed(1)}h`;
+
+        document.getElementById('bd-balance-val').textContent = `${res.balancePts} / 10`;
+        document.getElementById('bd-balance-bar').style.width = `${Math.round((res.balancePts / 10) * 100)}%`;
+        document.getElementById('bd-balance-note').textContent = '10科目最小・平均で算出';
+
+        document.getElementById('bd-output-val').textContent = `${res.outputPts} / 10`;
+        document.getElementById('bd-output-bar').style.width = `${Math.round((res.outputPts / 10) * 100)}%`;
+        document.getElementById('bd-output-note').textContent = `演習比率 ${Math.round(res.outputRatio * 100)}%`;
+
+        const fList = document.getElementById('judge-findings-list');
+        fList.innerHTML = res.findings.map(f => {
+          const dot = f.type === 'critical' ? 'bg-rose-600' : f.type === 'warn' ? 'bg-amber-500' : f.type === 'ok' ? 'bg-emerald-500' : 'bg-slate-400';
+          return `<li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full ${dot} shrink-0 mt-1.5"></span><span>${escapeHtml(f.text)}</span></li>`;
+        }).join('');
+
+        document.getElementById('sim-recent-pace').textContent = `${res.recentWeeklyHours.toFixed(1)}時間/週`;
+        document.getElementById('sim-required-pace').textContent = `${res.requiredWeeklyHours.toFixed(1)}時間/週`;
+        document.getElementById('sim-projected').textContent = `${Math.round(res.projectedHours).toLocaleString()}時間`;
+        const gapEl = document.getElementById('sim-gap');
+        const gapRound = Math.round(res.gapHours);
+        gapEl.textContent = `${gapRound >= 0 ? '+' : ''}${gapRound.toLocaleString()}時間`;
+        gapEl.className = `text-base font-bold mt-0.5 tabular-nums ${gapRound >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+        document.getElementById('exam-count-text').textContent = `${state.exams.length}件`;
+        const exList = document.getElementById('exam-history-list');
+        const sortedEx = [...state.exams].sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
+        if (!sortedEx.length) {
+          exList.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">模試・過去問のスコアはまだ登録されていません。上のフォームから入力すると厳密な足切り判定が反映されます。</div>`;
+        } else {
+          exList.innerHTML = sortedEx.map(ex => {
+            const ev = evaluateExamRecord(ex);
+            const badgeCls = ev.tone === 'emerald' ? 'bg-emerald-50 text-emerald-700' : ev.tone === 'amber' ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700';
+            const cutoffText = ev.hasCutoff
+              ? `基準点割れ: ${[...ev.selCutoffs.map(x => '選 ' + x), ...ev.takCutoffs.map(x => '択 ' + x)].join(', ')}`
+              : '全15科目 基準点クリア';
+            return `
+              <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-bold text-slate-900">${escapeHtml(ex.name)}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(ex.type)}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeCls}">${escapeHtml(ev.verdict)}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-3 flex-wrap">
+                    <span class="tabular-nums">${escapeHtml(ex.date)}</span>
+                    <span class="font-semibold text-slate-700 tabular-nums">選択式 ${ev.selTotal}/40</span>
+                    <span class="font-semibold text-slate-700 tabular-nums">択一式 ${ev.takTotal}/70</span>
+                    <span class="${ev.hasCutoff ? 'text-rose-600 font-semibold' : 'text-emerald-600'}">${escapeHtml(cutoffText)}</span>
+                  </div>
+                </div>
+                <button type="button" data-action="delete-exam" data-id="${escapeHtml(ex.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition self-end sm:self-center" title="削除">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            `;
+          }).join('');
+        }
+
+        if (activeTab === 'judge') {
+          renderJudgeChart(res);
+        }
+      }
+
+      function renderJudgeChart(res) {
+        const canvas = document.getElementById('chart-judge-subjects');
+        if (!canvas || typeof Chart === 'undefined') return;
+        if (judgeChart) judgeChart.destroy();
+        judgeChart = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: res.ratios.map(r => r.sub.short),
+            datasets: [
+              { label: '実績（時間）', data: res.ratios.map(r => Number(r.actual.toFixed(1))), backgroundColor: '#2563eb', borderRadius: 4 },
+              { label: '標準目安（時間）', data: res.ratios.map(r => Math.round(r.std)), backgroundColor: '#e2e8f0', borderRadius: 4 }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { beginAtZero: true, ticks: { font: { size: 11 }, callback: v => v + 'h' } },
+              y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}時間` } }
+            }
+          }
+        });
+      }
+
+      function renderAll() {
+        renderPhaseBadges();
+        renderDashboard();
+        renderLogsList();
+        renderProgress();
+        renderRoadmap();
+        renderJudge();
+        renderSettings();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Log Form Actions
+      function resetLogForm() {
+        document.getElementById('log-edit-id').value = '';
+        document.getElementById('log-form-title').textContent = '新規の勉強記録を追加';
+        document.getElementById('log-submit-label').textContent = '記録を保存する';
+        document.getElementById('btn-cancel-edit').classList.add('hidden');
+        document.getElementById('log-date').value = todayISO();
+        document.getElementById('log-phase').value = state.settings.currentPhase;
+        document.getElementById('log-minutes').value = 60;
+        document.getElementById('log-pages').value = '';
+        document.getElementById('log-memo').value = '';
+        updateRatingUI(3);
+      }
+
+      function startEditLog(id) {
+        const l = state.logs.find(x => x.id === id);
+        if (!l) return;
+        document.getElementById('log-edit-id').value = l.id;
+        document.getElementById('log-form-title').textContent = '勉強記録を編集';
+        document.getElementById('log-submit-label').textContent = '変更を更新する';
+        document.getElementById('btn-cancel-edit').classList.remove('hidden');
+        document.getElementById('log-date').value = l.date;
+        document.getElementById('log-phase').value = l.phase;
+        document.getElementById('log-subject').value = l.subjectId;
+        document.getElementById('log-material').value = l.material;
+        document.getElementById('log-minutes').value = l.minutes;
+        document.getElementById('log-pages').value = l.pagesOrQuestions || '';
+        document.getElementById('log-memo').value = l.memo || '';
+        updateRatingUI(l.understanding || 3);
+        switchTab('logs');
+      }
+
+      function deleteLog(id) {
+        openConfirm('記録を削除しますか？', 'この勉強記録を削除します。この操作は取り消せません。', () => {
+          state.logs = state.logs.filter(l => l.id !== id);
+          saveState();
+          renderAll();
+          showToast('記録を削除しました', 'info');
+        });
+      }
+
+      // Sample Data (only loaded on explicit user click)
+      function loadSampleData() {
+        const d = new Date();
+        const isoOffset = (n) => {
+          const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() - n);
+          return toISO(t);
+        };
+        state.logs = [
+          { id: uid('smp'), date: isoOffset(0), phase: 'phase1', subjectId: 'rouki', material: 'トリセツ 基本テキスト', minutes: 90, pagesOrQuestions: 'p.10〜38 労働契約', understanding: 4, memo: '行政書士で民法をやっていたので総則・契約の理解がスムーズだった。', createdAt: new Date().toISOString() },
+          { id: uid('smp'), date: isoOffset(1), phase: 'phase1', subjectId: 'rouki', material: 'トリセツ 基本問題集', minutes: 60, pagesOrQuestions: '第1章 25肢', understanding: 4, memo: '適用除外の細かい引っ掛けに注意。', createdAt: new Date().toISOString() },
+          { id: uid('smp'), date: isoOffset(2), phase: 'phase1', subjectId: 'anei', material: 'トリセツ 基本テキスト', minutes: 45, pagesOrQuestions: '安全衛生管理体制', understanding: 3, memo: '選任要件の人数（50人・100人など）を表にまとめたい。', createdAt: new Date().toISOString() },
+          { id: uid('smp'), date: isoOffset(3), phase: 'phase1', subjectId: 'rousai', material: 'トリセツ 基本テキスト', minutes: 75, pagesOrQuestions: '業務災害・通勤災害', understanding: 4, memo: '逸脱・中断の例外ケースを図で確認。', createdAt: new Date().toISOString() },
+          { id: uid('smp'), date: isoOffset(5), phase: 'phase1', subjectId: 'rousai', material: 'トリセツ 基本問題集', minutes: 50, pagesOrQuestions: '20肢 1周目', understanding: 3, memo: '給付基礎日額のスライド率など数値が曖昧。', createdAt: new Date().toISOString() },
+          { id: uid('smp'), date: isoOffset(6), phase: 'phase1', subjectId: 'koyou', material: 'トリセツ 基本テキスト', minutes: 80, pagesOrQuestions: '被保険者・基本手当', understanding: 3, memo: '所定給付日数の区分を次回もう一度整理する。', createdAt: new Date().toISOString() },
+          { id: uid('smp'), date: isoOffset(8), phase: 'phase1', subjectId: 'choushu', material: 'トリセツ 基本テキスト', minutes: 40, pagesOrQuestions: '概算・確定保険料', understanding: 3, memo: '一元適用事業と二元適用事業の違いを確認。', createdAt: new Date().toISOString() }
+        ];
+        state.progress.rouki.torisetsuText = { laps: 1, pct: 60 };
+        state.progress.rouki.torisetsuDrill = { laps: 1, pct: 40 };
+        state.progress.anei.torisetsuText = { laps: 0, pct: 35 };
+        state.progress.rousai.torisetsuText = { laps: 0, pct: 50 };
+        state.progress.rousai.torisetsuDrill = { laps: 0, pct: 30 };
+        state.progress.koyou.torisetsuText = { laps: 0, pct: 25 };
+        state.progress.choushu.torisetsuText = { laps: 0, pct: 20 };
+        state.exams = [
+          {
+            id: uid('ex'),
+            date: isoOffset(1),
+            type: '過去問',
+            name: '第58回（2026年）お試し実測',
+            sel: { rouki_anei: 4, rousai: 3, koyou: 3, rouichi: 3, shaichi: 2, kenpo: 4, kounen: 4, kokunen: 3 },
+            tak: { rouki_anei: 8, rousai_choushu: 7, koyou_choushu: 7, ippan: 6, kenpo: 7, kounen: 6, kokunen: 7 },
+            createdAt: new Date().toISOString()
+          }
+        ];
+        saveState();
+        renderAll();
+        showToast('サンプルデータを読み込みました');
+      }
+
+      // CSV & JSON Exports
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportCSV() {
+        const header = ['日付', 'フェーズ', '科目', '教材', '学習時間(分)', '範囲メモ', '理解度', '振り返り'];
+        const rows = state.logs.map(l => [
+          l.date,
+          getPhaseLabel(l.phase),
+          getSubjectById(l.subjectId).name,
+          l.material,
+          l.minutes,
+          l.pagesOrQuestions || '',
+          l.understanding,
+          l.memo || ''
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        const bom = '\uFEFF';
+        triggerDownload(`sharoushi_logs_${todayISO()}.csv`, bom + [header.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+        showToast('CSVファイルを出力しました');
+      }
+
+      function exportJSON() {
+        triggerDownload(`sharoushi_backup_${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json');
+        showToast('JSONバックアップを保存しました');
+      }
+
+      // Timer Functions
+      function formatTimerDisplay(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+        const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${hh}:${mm}:${ss}`;
+      }
+
+      function updateTimerUI() {
+        document.getElementById('timer-display').textContent = formatTimerDisplay(timerSeconds);
+        document.getElementById('timer-start-label').textContent = timerRunning ? '一時停止' : 'スタート';
+        const icon = document.querySelector('#timer-start-pause i, #timer-start-pause svg');
+        if (icon) {
+          icon.setAttribute('data-lucide', timerRunning ? 'pause' : 'play');
+          if (window.lucide) window.lucide.createIcons();
+        }
+        document.getElementById('timer-save-log').disabled = timerElapsedForSave < 60;
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerRunning = false;
+        updateTimerUI();
+      }
+
+      function setTimerMode(mode) {
+        stopTimer();
+        timerMode = mode;
+        timerSeconds = mode === 'pomodoro' ? 25 * 60 : 0;
+        timerElapsedForSave = 0;
+        document.getElementById('timer-status').textContent = mode === 'pomodoro' ? '25分集中モード' : '待機中';
+        document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+          const active = btn.dataset.mode === mode;
+          btn.className = active
+            ? 'timer-mode-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition'
+            : 'timer-mode-btn px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 transition';
+        });
+        updateTimerUI();
+      }
+
+      function toggleTimer() {
+        if (timerRunning) {
+          stopTimer();
+          document.getElementById('timer-status').textContent = '一時停止中';
+          return;
+        }
+        timerRunning = true;
+        document.getElementById('timer-status').textContent = timerMode === 'pomodoro' ? '集中タイム進行中…' : '計測中…';
+        timerInterval = setInterval(() => {
+          if (timerMode === 'stopwatch') {
+            timerSeconds++;
+            timerElapsedForSave++;
+          } else {
+            if (timerSeconds > 0) {
+              timerSeconds--;
+              timerElapsedForSave++;
+            } else {
+              stopTimer();
+              document.getElementById('timer-status').textContent = '25分完了！お疲れさまでした';
+              showToast('ポモドーロ25分が完了しました！');
+              return;
+            }
+          }
+          document.getElementById('timer-display').textContent = formatTimerDisplay(timerSeconds);
+          document.getElementById('timer-save-log').disabled = timerElapsedForSave < 60;
+        }, 1000);
+        updateTimerUI();
+      }
+
+      function toggleCurrentPhase() {
+        state.settings.currentPhase = state.settings.currentPhase === 'phase1' ? 'phase2' : 'phase1';
+        saveState();
+        renderPhaseBadges();
+        renderSettings();
+        showToast(`${getPhaseLabel(state.settings.currentPhase)} に切り替えました`);
+      }
+
+      // Event Listeners
+      function bindEvents() {
+        document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('sidebar-toggle-phase').addEventListener('click', toggleCurrentPhase);
+        document.getElementById('btn-phase-switch-hero').addEventListener('click', toggleCurrentPhase);
+        document.getElementById('mobile-quick-add').addEventListener('click', () => switchTab('logs'));
+        document.getElementById('btn-go-log').addEventListener('click', () => switchTab('logs'));
+        document.getElementById('btn-first-log').addEventListener('click', () => switchTab('logs'));
+        document.getElementById('btn-view-all-logs').addEventListener('click', () => switchTab('logs'));
+        document.getElementById('btn-go-judge').addEventListener('click', () => switchTab('judge'));
+
+        document.getElementById('btn-load-sample').addEventListener('click', loadSampleData);
+        document.getElementById('btn-sample-settings').addEventListener('click', () => {
+          openConfirm('サンプルデータを読み込みますか？', '現在の勉強記録がサンプルデータ（7件）に置き換わります。', loadSampleData);
+        });
+
+        // Quick min buttons
+        document.querySelectorAll('.quick-min').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById('log-minutes');
+            inp.value = Math.min(1440, (Number(inp.value) || 0) + Number(btn.dataset.addMin));
+          });
+        });
+
+        // Rating buttons
+        document.querySelectorAll('.rating-btn').forEach(btn => {
+          btn.addEventListener('click', () => updateRatingUI(btn.dataset.rating));
+        });
+
+        // Log form submit
+        document.getElementById('log-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('log-edit-id').value;
+          const record = {
+            id: editId || uid('log'),
+            date: document.getElementById('log-date').value || todayISO(),
+            phase: document.getElementById('log-phase').value,
+            subjectId: document.getElementById('log-subject').value,
+            material: document.getElementById('log-material').value,
+            minutes: Math.max(1, Number(document.getElementById('log-minutes').value) || 0),
+            pagesOrQuestions: document.getElementById('log-pages').value.trim(),
+            understanding: Number(document.getElementById('log-understanding').value) || 3,
+            memo: document.getElementById('log-memo').value.trim(),
+            createdAt: new Date().toISOString()
+          };
+          if (editId) {
+            const idx = state.logs.findIndex(l => l.id === editId);
+            if (idx >= 0) state.logs[idx] = { ...state.logs[idx], ...record, createdAt: state.logs[idx].createdAt };
+            showToast('勉強記録を更新しました');
+          } else {
+            state.logs.push(record);
+            showToast('勉強記録を保存しました！');
+          }
+          saveState();
+          resetLogForm();
+          renderAll();
+        });
+
+        document.getElementById('btn-cancel-edit').addEventListener('click', resetLogForm);
+
+        // Filters
+        ['filter-phase', 'filter-subject', 'filter-keyword'].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener(id === 'filter-keyword' ? 'input' : 'change', () => {
+            renderLogsList();
+            if (window.lucide) window.lucide.createIcons();
+          });
+        });
+
+        document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+        document.getElementById('btn-export-json').addEventListener('click', exportJSON);
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.logs)) {
+                throw new Error('invalid');
+              }
+              state = {
+                ...createDefaultState(),
+                ...parsed,
+                settings: { ...createDefaultState().settings, ...(parsed.settings || {}) }
+              };
+              saveState();
+              renderAll();
+              showToast('バックアップデータを復元しました');
+            } catch (err) {
+              showToast('JSONファイルの形式が正しくありません', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Delegated actions for logs
+        document.body.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const act = btn.dataset.action;
+          if (act === 'edit-log') startEditLog(btn.dataset.id);
+          else if (act === 'delete-log') deleteLog(btn.dataset.id);
+          else if (act === 'lap-inc') {
+            const { sub, key } = btn.dataset;
+            state.progress[sub][key].laps = Math.min(99, (state.progress[sub][key].laps || 0) + 1);
+            saveState();
+            renderProgress();
+            renderDashboard();
+          } else if (act === 'lap-dec') {
+            const { sub, key } = btn.dataset;
+            state.progress[sub][key].laps = Math.max(0, (state.progress[sub][key].laps || 0) - 1);
+            saveState();
+            renderProgress();
+            renderDashboard();
+          } else if (act === 'delete-exam') {
+            const id = btn.dataset.id;
+            state.exams = state.exams.filter(ex => ex.id !== id);
+            saveState();
+            renderJudge();
+            if (window.lucide) window.lucide.createIcons();
+            showToast('模試・過去問スコアを削除しました', 'info');
+          } else if (act === 'delete-ms') {
+            const id = btn.dataset.id;
+            state.milestones = state.milestones.filter(m => m.id !== id);
+            saveState();
+            renderRoadmap();
+            if (window.lucide) window.lucide.createIcons();
+            showToast('マイルストーンを削除しました', 'info');
+          }
+        });
+
+        // Delegated inputs for progress sliders, notes, milestones
+        document.body.addEventListener('input', (e) => {
+          const t = e.target;
+          if (t.dataset.action === 'pct-range') {
+            const { sub, key } = t.dataset;
+            const v = Number(t.value) || 0;
+            state.progress[sub][key].pct = v;
+            const lbl = document.getElementById(`pct-label-${sub}-${key}`);
+            if (lbl) lbl.textContent = `${v}%`;
+            saveState();
+          } else if (t.dataset.exGroup === 'sel' || t.dataset.exGroup === 'tak') {
+            updateExamPreviewTotals();
+          } else if (t.dataset.action === 'sub-note') {
+            state.progress[t.dataset.sub].note = t.value;
+            saveState();
+          }
+        });
+
+        document.body.addEventListener('change', (e) => {
+          const t = e.target;
+          if (t.dataset.action === 'toggle-ms') {
+            const m = state.milestones.find(x => x.id === t.dataset.id);
+            if (m) {
+              m.done = t.checked;
+              saveState();
+              renderRoadmap();
+              if (window.lucide) window.lucide.createIcons();
+            }
+          }
+        });
+
+        // Progress category filters
+        document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeProgressCat = btn.dataset.cat;
+            document.querySelectorAll('.cat-filter-btn').forEach(b => {
+              const active = b.dataset.cat === activeProgressCat;
+              b.className = active
+                ? 'cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap'
+                : 'cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap';
+            });
+            renderProgress();
+          });
+        });
+
+        // Milestone add
+        document.getElementById('milestone-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const period = document.getElementById('ms-period').value.trim();
+          const phase = document.getElementById('ms-phase').value;
+          const title = document.getElementById('ms-title').value.trim();
+          if (!period || !title) return;
+          state.milestones.push({ id: uid('ms'), period, phase, title, detail: '', done: false });
+          document.getElementById('ms-period').value = '';
+          document.getElementById('ms-title').value = '';
+          saveState();
+          renderRoadmap();
+          if (window.lucide) window.lucide.createIcons();
+          showToast('マイルストーンを追加しました');
+        });
+
+        // Timer events
+        document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => setTimerMode(btn.dataset.mode));
+        });
+        document.getElementById('timer-start-pause').addEventListener('click', toggleTimer);
+        document.getElementById('timer-reset').addEventListener('click', () => setTimerMode(timerMode));
+        document.getElementById('timer-save-log').addEventListener('click', () => {
+          const mins = Math.max(1, Math.round(timerElapsedForSave / 60));
+          const subId = document.getElementById('timer-subject').value;
+          const mat = document.getElementById('timer-material').value;
+          state.logs.push({
+            id: uid('log'),
+            date: todayISO(),
+            phase: state.settings.currentPhase,
+            subjectId: subId,
+            material: mat,
+            minutes: mins,
+            pagesOrQuestions: 'タイマー計測',
+            understanding: 3,
+            memo: '',
+            createdAt: new Date().toISOString()
+          });
+          saveState();
+          setTimerMode(timerMode);
+          renderAll();
+          showToast(`${formatMinutes(mins)}の記録を保存しました！`);
+        });
+
+        // Exam form submit
+        document.getElementById('exam-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const sel = {};
+          const tak = {};
+          SEL_ITEMS.forEach(it => { sel[it.id] = Math.min(5, Math.max(0, Number(document.getElementById(`ex-sel-${it.id}`).value) || 0)); });
+          TAK_ITEMS.forEach(it => { tak[it.id] = Math.min(10, Math.max(0, Number(document.getElementById(`ex-tak-${it.id}`).value) || 0)); });
+          state.exams.push({
+            id: uid('ex'),
+            date: document.getElementById('ex-date').value || todayISO(),
+            type: document.getElementById('ex-type').value,
+            name: document.getElementById('ex-name').value.trim(),
+            sel,
+            tak,
+            createdAt: new Date().toISOString()
+          });
+          document.getElementById('ex-name').value = '';
+          saveState();
+          renderJudge();
+          if (window.lucide) window.lucide.createIcons();
+          showToast('模試・過去問スコアを登録し、判定を更新しました');
+        });
+
+        // Settings form
+        document.getElementById('settings-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.settings.examDate = document.getElementById('set-exam-date').value || '2028-08-27';
+          state.settings.phase2StartDate = document.getElementById('set-phase2-date').value || '2027-07-01';
+          state.settings.weeklyGoalHours = Math.max(1, Number(document.getElementById('set-weekly-goal').value) || 10);
+          state.settings.targetTotalHours = Math.min(3000, Math.max(500, Number(document.getElementById('set-total-goal').value) || 1000));
+          state.settings.currentPhase = document.getElementById('set-current-phase').value;
+          saveState();
+          renderAll();
+          showToast('設定を保存しました');
+        });
+
+        document.getElementById('btn-reset-all').addEventListener('click', () => {
+          openConfirm('すべてのデータを初期化しますか？', '記録・科目進捗・マイルストーンが初期状態に戻ります。必要であれば先にJSON保存を行ってください。', () => {
+            state = createDefaultState();
+            saveState();
+            renderAll();
+            showToast('データを初期化しました', 'info');
+          });
+        });
+
+        // Confirm modal buttons
+        document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+        document.getElementById('confirm-ok').addEventListener('click', () => {
+          if (typeof confirmCallback === 'function') confirmCallback();
+          closeConfirm();
+        });
+        document.getElementById('confirm-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'confirm-modal') closeConfirm();
+        });
+      }
+
+      // Initialize
+      initSelects();
+      updateRatingUI(3);
+      bindEvents();
+      switchTab('dashboard');
+    })();
+  </script>
+</body>
+</html>
